@@ -1,0 +1,47 @@
+model_paras:
+  motion_channels: 2
+  num_flows: 1
+  num_slots: 512
+  shrink_thres: 0.0005
+  feature_root: 32
+  skip_conn: True
+  mem_usage: [ False, False, False, False ]
+  skip_ops: [ "none", "concat", "concat" ]
+
+  alpha_fusion: 1.0
+  mag_threshold: 0.1
+  mag_loss_weight: 0.3 # old: 0.5
+#  num_heads: 4
+#  channel_reduction: 8
+  rdn_growth_rate: 16
+  reduction: 6
+  dropout_rate: 0.1
+
+# exp settings
+dataset_base_dir: ./data
+dataset_name: avenue
+exp_name: avenue_ML_MemAE_SC_VQ_DFE_test_running
+ckpt_root: ./ckpt
+log_root: ./log
+eval_root: ./eval
+device: cuda:0
+
+pretrained: False
+model_savename: model.pth
+# num of iterations to log
+logevery: 100
+
+# num of epoch to save models
+saveevery: 1
+
+# training setting
+num_epochs: 80
+batchsize: 256
+lr: 0.0001
+num_workers: 8
+lam_sparse: 0.0002
+lam_recon: 1.0
+lambda_vq: 1.0
+motion_scale: 1.0
+
+

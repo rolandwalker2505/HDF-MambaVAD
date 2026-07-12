@@ -1,0 +1,75 @@
+model_paras:
+  final_act: False
+  nf_max: 128
+  nf_start: 64
+  spatial_size: 32
+  dropout_prob: 0.1
+  img_channels: 3
+  motion_channels: 2
+  clip_hist: 16
+  clip_pred: 1
+  num_flows: 16
+  drop_path_rate: 0.1
+
+  # ML-MemAE-SC
+  feature_root: 32
+  num_slots: 2000
+  shrink_thres: 0.0005
+  mem_usage: [ False, True, True, True ]
+  skip_ops: [ "none", "concat", "concat" ]
+
+  alpha_fusion: 1.0
+  mag_threshold: 0.1
+  mag_loss_weight: 0.3
+  #  num_heads: 4
+  #  channel_reduction: 8
+  rdn_growth_rate: 16
+  reduction: 6
+  dropout_rate: 0.1
+  attn_drop_rate: 0.1
+
+device: cuda:0
+dataset_base_dir: ./data
+dataset_name: avenue
+exp_name: avenue_ML_MemAE_SC_VQ_DFE_VMamba_CONASkip_iAFF_test_running
+ckpt_root: ./ckpt
+log_root: ./log
+eval_root: ./eval
+
+ML_MemAE_SC_pretrained: ./ckpt/avenue_ML_MemAE_SC_VQ_DFE_test_running/best.pth
+pretrained: False
+model_savename: model.pth
+# num of iterations to log
+logevery: 100
+
+# num of epoch to save models
+saveevery: 1
+
+# training setting
+num_epochs: 80
+batchsize: 128
+lr: 0.0001
+num_workers: 8
+# alpha for gradient loss
+alpha: 1
+# use L1 or L2 recon loss
+intensity_loss_norm: 2
+# lambda for frame intensity loss
+lam_frame: 1.0
+# lambda for kl loss
+lam_kl: 1.0
+# lambda for gradient loss
+lam_grad: 1.0   # Ped2: 1.0; Avenue: 1.0; ShanghaiTech: 1.0
+lam_class: 0.5   # Ped2: 0.1; Avenue: 0.5; ShanghaiTech: 0.5
+conaskip_threshold: 0.5   # Ped2: 0.75; Avenue: 0.5; ShanghaiTech: 0.5
+factor: 0.5   # Ped2: 0.5; Avenue: 0.5; ShanghaiTech: 0.5
+patience: 10
+min_lr: 1e-5
+threshold: 0.003
+
+w_r: 0.4 # Ped2: 1.0; Avenue: 0.4; ShanghaiTech: 0.15
+w_p: 1.0 # 1.0 for all datasets
+
+
+
+
