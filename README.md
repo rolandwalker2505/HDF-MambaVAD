@@ -1,4 +1,4 @@
-## HDFMambaVAD: A Hybrid Dual-Branch Mamba Framework for Unsupervised Video Anomaly Detection
+## HDF-MambaVAD: A Hybrid Dual-Branch Mamba Framework for Unsupervised Video Anomaly Detection
 
 # HDF-MambaVAD
 
