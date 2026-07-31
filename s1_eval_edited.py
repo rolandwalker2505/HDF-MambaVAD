@@ -11,7 +11,7 @@ from tqdm import tqdm
 
 from datasets.dataset import Chunked_sample_dataset
 
-from models.ml_memAE_sc_vq_dfe_strategy_a_v3_edited_2 import ML_MemAE_SC_VQ_DFE
+from models.s1_model import MotionReconModel
 
 from utils.eval_utils import save_evaluation_curves
 
@@ -55,7 +55,7 @@ def evaluate(config, ckpt_path, testing_chunked_samples_file, suffix):
 
     os.makedirs(eval_dir, exist_ok=True)
 
-    model = ML_MemAE_SC_VQ_DFE(
+    model = MotionReconModel(
         num_in_ch=config["model_paras"]["motion_channels"],
         seq_len=config["model_paras"]["num_flows"],
         features_root=config["model_paras"]["feature_root"],
@@ -146,7 +146,7 @@ def evaluate(config, ckpt_path, testing_chunked_samples_file, suffix):
 
 if __name__ == '__main__':
     model_save_path = "/home/ai1/Documents/rolandwalker2505/projects/HF2VAD_new/hf2vad-edited-2-stage-1-exp4/ckpt/avenue_ML_MemAE_SC_VQ_DFE_strategy_a_v3_16_mag_loss_weight_0_3_lambda_vq_0_75_reduction_6_drop_rate_0_1_commitment_weight_2_0/best.pth"
-    cfg_file = "/home/ai1/Documents/rolandwalker2505/projects/HF2VAD_new/hf2vad-edited-2-stage-1-exp4/log/avenue_ML_MemAE_SC_VQ_DFE_strategy_a_v3_16_mag_loss_weight_0_3_lambda_vq_0_75_reduction_6_drop_rate_0_1_commitment_weight_2_0/ml_memAE_sc_cfg.yaml"
+    cfg_file = "/home/ai1/Documents/rolandwalker2505/projects/HF2VAD_new/hf2vad-edited-2-stage-1-exp4/log/avenue_ML_MemAE_SC_VQ_DFE_strategy_a_v3_16_mag_loss_weight_0_3_lambda_vq_0_75_reduction_6_drop_rate_0_1_commitment_weight_2_0/s1_cfg.yaml"
 
     config = yaml.safe_load(open(cfg_file))
     dataset_base_dir = config["dataset_base_dir"]

@@ -9,7 +9,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 import numpy as np
 import yaml
-from models.mem_cvae_edited import HFVAD
+from models.model_edited import HDFMambaVAD
 from datasets.dataset import Chunked_sample_dataset
 from utils.eval_utils import save_evaluation_curves
 
@@ -57,7 +57,7 @@ def evaluate(config, ckpt_path, testing_chunked_samples_file, training_stats_pat
     if not os.path.exists(eval_dir):
         os.makedirs(eval_dir)
 
-    model = HFVAD(
+    model = HDFMambaVAD(
         num_hist=config["model_paras"]["clip_hist"],
         num_pred=config["model_paras"]["clip_pred"],
         config=config,

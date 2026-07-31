@@ -1,18 +1,14 @@
 import torch
 from torch import nn
-from models.ml_memAE_sc_vq_dfe_strategy_a_v3_edited_2 import ML_MemAE_SC_VQ_DFE
+from models.s1_model import ML_MemAE_SC_VQ_DFE
 from models.VADMamba_edited.model.vadm2 import vadm2
 
 
-class HFVAD(nn.Module):
-    """
-    ML-MemAE-SC + CVAE
-    """
-
+class HDFMambaVAD(nn.Module):
     def __init__(self, num_hist, num_pred, config, features_root, num_slots, shrink_thres, skip_ops, mem_usage,
                  alpha_fusion, mag_threshold, mag_loss_weight, reduction, dropout_rate, drop_path_rate, attn_drop_rate,
                  finetune=False):
-        super(HFVAD, self).__init__()
+        super(HDFMambaVAD, self).__init__()
 
         self.num_hist = num_hist
         self.num_pred = num_pred

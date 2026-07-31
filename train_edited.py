@@ -14,7 +14,7 @@ from logger import create_logger
 
 from losses.loss import Gradient_Loss, Intensity_Loss
 from datasets.dataset import Chunked_sample_dataset, img_batch_tensor2numpy
-from models.mem_cvae_edited import HFVAD
+from models.model_edited import HDFMambaVAD
 
 from utils.initialization_utils import weights_init_kaiming
 from utils.vis_utils import visualize_sequences
@@ -47,7 +47,7 @@ def train(config, training_chunked_samples_dir, testing_chunked_samples_file):
     # class_loss_func = nn.CrossEntropyLoss()
     class_loss_func = nn.CrossEntropyLoss(label_smoothing=0.2)
 
-    model = HFVAD(
+    model = HDFMambaVAD(
         num_hist=config["model_paras"]["clip_hist"],
         num_pred=config["model_paras"]["clip_pred"],
         config=config,
@@ -254,7 +254,7 @@ def train(config, training_chunked_samples_dir, testing_chunked_samples_file):
 
 def cal_training_stats(config, ckpt_path, training_chunked_samples_dir, stats_save_path):
     device = config["device"]
-    model = HFVAD(
+    model = HDFMambaVAD(
         num_hist=config["model_paras"]["clip_hist"],
         num_pred=config["model_paras"]["clip_pred"],
         config=config,

@@ -116,7 +116,7 @@ cfgs/ml_memAE_sc_cfg.yaml
 Run:
 
 ```bash
-python ml_memAE_sc_train_edited.py
+python s1_train_edited.py
 ```
 
 The best checkpoint is saved to:

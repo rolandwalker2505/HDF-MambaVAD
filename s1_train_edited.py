@@ -10,14 +10,14 @@ from tensorboardX import SummaryWriter
 
 from datasets.dataset import img_batch_tensor2numpy, Chunked_sample_dataset
 
-from models.ml_memAE_sc_vq_dfe_strategy_a_v3_edited_2 import ML_MemAE_SC_VQ_DFE
+from models.s1_model import MotionReconModel
 
 
 from utils.initialization_utils import weights_init_kaiming
 from utils.model_utils import loader, saver, only_model_saver
 from utils.vis_utils import visualize_sequences
 from logger import create_logger
-import ml_memAE_sc_eval_edited
+import s1_eval_edited
 
 
 def train(config, training_chunked_samples_dir, testing_chunked_samples_file):
@@ -41,7 +41,7 @@ def train(config, training_chunked_samples_dir, testing_chunked_samples_file):
 
     mse_loss = nn.MSELoss().to(device)
 
-    model = ML_MemAE_SC_VQ_DFE(
+    model = MotionReconModel(
         num_in_ch=config["model_paras"]["motion_channels"],
         seq_len=config["model_paras"]["num_flows"],
         features_root=config["model_paras"]["feature_root"],
@@ -78,8 +78,8 @@ def train(config, training_chunked_samples_dir, testing_chunked_samples_file):
 
     writer = SummaryWriter(paths["log_dir"])
     # copy config file
-    shutil.copyfile("./cfgs/ml_memAE_sc_cfg.yaml",
-                    os.path.join(config["log_root"], config["exp_name"], "ml_memAE_sc_cfg.yaml"))
+    shutil.copyfile("cfgs/s1_cfg.yaml",
+                    os.path.join(config["log_root"], config["exp_name"], "s1_cfg.yaml"))
 
     # Training
     best_auc = -1
@@ -176,9 +176,9 @@ def train(config, training_chunked_samples_dir, testing_chunked_samples_file):
 
             # evaluation
             with torch.no_grad():
-                auc = ml_memAE_sc_eval_edited.evaluate(config, model_save_path + "-%d" % (epoch + 1),
-                                                testing_chunked_samples_file,
-                                                suffix=str(epoch + 1))
+                auc = s1_eval_edited.evaluate(config, model_save_path + "-%d" % (epoch + 1),
+                                              testing_chunked_samples_file,
+                                              suffix=str(epoch + 1))
 
                 is_best = auc > best_auc
                 if is_best:
@@ -194,7 +194,7 @@ def train(config, training_chunked_samples_dir, testing_chunked_samples_file):
 
 
 if __name__ == '__main__':
-    config = yaml.safe_load(open("./cfgs/ml_memAE_sc_cfg.yaml"))
+    config = yaml.safe_load(open("cfgs/s1_cfg.yaml"))
 
     dataset_name = config["dataset_name"]
     dataset_base_dir = config["dataset_base_dir"]

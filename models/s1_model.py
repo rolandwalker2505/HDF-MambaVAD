@@ -163,7 +163,7 @@ class ProgressiveDecoder(nn.Module):
         return out
 
 
-class ML_MemAE_SC_VQ_DFE(nn.Module):
+class MotionReconModel(nn.Module):
     def __init__(self, num_in_ch, seq_len, features_root,
                  num_slots, shrink_thres, mem_usage, skip_ops,
                  alpha_fusion=1.0, mag_threshold=0.1, mag_loss_weight=0.3,
