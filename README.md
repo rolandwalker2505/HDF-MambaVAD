@@ -195,6 +195,3 @@ This project builds upon the open-source implementations of
 Third-party components remain subject to their original licenses and
 copyright notices.
 
-## Citation
-
-The manuscript is currently in preparation. Citation information will be added after a public preprint or publication becomes available.
