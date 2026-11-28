@@ -1,12 +1,13 @@
-## HDF-MambaVAD: A Hybrid Dual-Branch Mamba Framework for Unsupervised Video Anomaly Detection
 
 # HDF-MambaVAD
 
-## A Hybrid Dual-Branch Mamba Framework for Unsupervised Video Anomaly Detection
+### A Hybrid Dual-Branch Mamba Framework for Unsupervised Video Anomaly Detection
 
 HDF-MambaVAD is a two-stage, object-centric framework for **unsupervised video anomaly detection**. The model is trained only on normal videos and detects anomalous events using optical-flow reconstruction and future-frame prediction errors.
 
-> **Status:** Manuscript in preparation. Results and implementation details may be updated during revision.
+This framework was developed as an undergraduate research project under faculty supervision at **Ho Chi Minh City Open University (HCMCOU), Vietnam**, during the 2025–2026 academic year.
+
+This repository contains the implementation, experimental configurations, and evaluation procedures developed during the project.
 
 ## Method Overview
 
@@ -25,35 +26,45 @@ HDF-MambaVAD consists of two stages:
 - Processes RGB frames and reconstructed optical flow using two VMamba branches.
 - Fuses appearance and motion features using iAFF.
 - Uses Lite CONASkip to dynamically control decoder skip information.
-- Predicts the next RGB frame from the historical RGB and motion sequences.
+- Predicts the next RGB frame from historical RGB and motion sequences.
 
-The final anomaly score combines normalised optical-flow reconstruction error and future-frame prediction error.
+The final anomaly score combines normalised optical-flow reconstruction and future-frame prediction errors.
 
-## Main Contributions
+## Key Architectural Components
 
-- Two-stage object-centric reconstruction-prediction framework.
-- Disentangled magnitude-direction optical-flow modelling.
+- Two-stage, object-centric reconstruction and prediction framework.
+- Disentangled magnitude–direction optical-flow modelling.
 - Magnitude-guided motion feature fusion.
 - EMA-based vector-quantised motion bottleneck.
 - Dual-branch VMamba prediction network.
-- iAFF-based appearance-motion fusion.
-- Lite CONASkip with reconstruction-error-based pseudo labels.
+- iAFF-based appearance–motion feature fusion.
+- Lite CONASkip with reconstruction-error-based pseudo-labels.
 
 ## Results
 
-Frame-level AUROC with temporal history length `L = 16`:
+Frame-level Area Under the Receiver Operating Characteristic Curve (AUROC) with a temporal history length of `L = 16`:
 
-| Dataset | AUROC |
+| Dataset | Frame-level AUROC |
 |---|---:|
 | UCSD Ped2 | **98.57%** |
 | CUHK Avenue | **92.50%** |
 | ShanghaiTech | **74.07%** |
 
-These results are based on the current manuscript experiments.
+The reported results were obtained from experiments conducted as part of the undergraduate research project.
+
+## Awards and Recognition
+
+**Third Prize — Student Scientific Research Competition (2025–2026)**
+
+- **Institution:** Ho Chi Minh City Open University, Vietnam.
+- **Award date:** 26 June 2026.
+- **Research project:** HDF-MambaVAD: A Hybrid Dual-Branch Mamba Framework for Unsupervised Video Anomaly Detection.
+
+[Award Certificate](https://drive.google.com/file/d/1kMPhA3bfHUeY2wI0E8IfJlzZYwFSatge/view?usp=sharing)
 
 ## Datasets and Preprocessing
 
-The framework is evaluated on:
+The framework was evaluated on three video anomaly detection benchmarks:
 
 - UCSD Ped2
 - CUHK Avenue
@@ -80,7 +91,7 @@ The datasets are not included in this repository.
 
 ## Configuration
 
-Main configuration files:
+The main configuration files are:
 
 ```text
 cfgs/ml_memAE_sc_cfg.yaml
@@ -105,7 +116,7 @@ shanghaitech
 
 ## Training
 
-### Stage 1
+### Stage 1: Motion Reconstruction
 
 Configure:
 
@@ -125,9 +136,9 @@ The best checkpoint is saved to:
 ckpt/<stage1_experiment>/best.pth
 ```
 
-### Stage 2
+### Stage 2: Future-Frame Prediction
 
-Set the Stage-1 checkpoint in `cfgs/cfg.yaml`:
+Set the Stage 1 checkpoint in `cfgs/cfg.yaml`:
 
 ```yaml
 ML_MemAE_SC_pretrained: ./ckpt/<stage1_experiment>/best.pth
@@ -139,9 +150,11 @@ Run:
 python train_edited.py
 ```
 
-The Stage-1 reconstructor remains frozen while the VMamba predictor and Lite CONASkip classifier are trained.
+The Stage 1 reconstructor remains frozen while the VMamba predictor and Lite CONASkip classifier are trained.
 
 ## Evaluation
+
+Run the evaluation script with the corresponding model checkpoint and configuration file:
 
 ```bash
 python eval_edited.py \
@@ -149,11 +162,16 @@ python eval_edited.py \
     --cfg_file ./log/<stage2_experiment>/cfg.yaml
 ```
 
-The evaluation pipeline computes reconstruction and prediction errors, normalises them using normal-training statistics, aggregates object-level scores through frame-level max pooling, and reports frame-level AUROC.
+The evaluation pipeline:
+
+1. Computes optical-flow reconstruction and future-frame prediction errors.
+2. Normalises the errors using statistics obtained from normal training data.
+3. Aggregates object-level anomaly scores through frame-level max pooling.
+4. Computes and reports frame-level AUROC.
 
 ## Requirements
 
-Main dependencies include:
+The main dependencies include:
 
 - Python 3.10+
 - PyTorch
@@ -168,30 +186,28 @@ Main dependencies include:
 - joblib
 - VMamba selective-scan dependencies
 
-A complete environment specification will be added later.
-
 ## Code Attribution
 
-HDF-MambaVAD was developed from and substantially modifies the official HF2VAD implementation.
+HDF-MambaVAD was developed from and substantially modifies the official [HF2VAD](https://github.com/LiUzHiAn/hf2vad) implementation.
 
 The main modifications include:
 
-- Magnitude-direction optical-flow reconstruction.
-- Magnitude-guided fusion.
-- Vector quantisation.
+- Magnitude–direction optical-flow reconstruction.
+- Magnitude-guided feature fusion.
+- EMA-based vector quantisation.
 - Dual-branch VMamba prediction.
-- iAFF feature fusion.
+- iAFF-based feature fusion.
 - Lite CONASkip.
-- Revised training, evaluation and anomaly-scoring procedures.
+- Revised training, evaluation, and anomaly-scoring procedures.
 
-Third-party components retain their original licenses and copyright notices.
+Third-party components remain subject to their original licences and copyright notices.
 
 ## Acknowledgements
 
-This project builds upon the open-source implementations of
-[HF2VAD](https://github.com/LiUzHiAn/hf2vad) and
-[VADMamba](https://github.com/jLooo/VADMamba).
+This project builds upon the research and open-source implementations of:
 
-Third-party components remain subject to their original licenses and
-copyright notices.
+- [HF2VAD](https://github.com/LiUzHiAn/hf2vad)
+- [VADMamba](https://github.com/jLooo/VADMamba)
+
+The author gratefully acknowledges the guidance and academic support provided during the undergraduate research project at Ho Chi Minh City Open University.
 
